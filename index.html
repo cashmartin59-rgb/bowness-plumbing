@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bowness Plumbing & Heating | Calgary's Most Trusted Plumber</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-deep: #0a1628;
+  --blue-mid: #0d2040;
+  --blue-bright: #1e6ef5;
+  --blue-light: #4d8ef7;
+  --ice: #e8f0ff;
+  --white: #ffffff;
+  --off-white: #f7f9fe;
+  --gray: #64748b;
+  --border: #e2e8f0;
+  --orange: #f97316;
+  --orange-light: #fb923c;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Manrope', sans-serif; color: var(--blue-deep); background: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%; height: 70px;
+  background: var(--blue-deep);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 2px; color: white; text-decoration: none;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: white; }
+.nav-emergency {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-emergency-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+.nav-emergency-text { font-size: 12px; font-weight: 600; color: #22c55e; letter-spacing: 0.3px; }
+.nav-phone { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; color: var(--orange); text-decoration: none; }
+
+/* HERO — Bold, industrial, confident */
+.hero {
+  min-height: 100vh;
+  background: var(--blue-deep);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding: 70px 6% 0;
+}
+/* Bold diagonal stripe */
+.hero-stripe {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 45%;
+  background: var(--blue-mid);
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+}
+/* Orange accent bar */
+.hero-accent-bar {
+  position: absolute;
+  left: 0; top: 50%; transform: translateY(-50%);
+  width: 4px; height: 180px;
+  background: linear-gradient(to bottom, transparent, var(--orange), transparent);
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; width: 100%; gap: 60px;
+  padding: 60px 0;
+}
+.hero-left { }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.25);
+  color: var(--orange-light); font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 2px; margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 7vw, 110px);
+  line-height: 0.95; letter-spacing: 2px;
+  color: white; margin-bottom: 24px;
+}
+.hero h1 .accent { color: var(--orange); display: block; }
+.hero h1 .sub-line { font-size: clamp(36px, 4vw, 64px); color: rgba(255,255,255,0.4); display: block; }
+.hero-sub {
+  font-size: 16px; color: rgba(255,255,255,0.5);
+  line-height: 1.75; font-weight: 300;
+  max-width: 440px; margin-bottom: 40px;
+}
+.hero-sub strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+.btn-orange {
+  background: var(--orange); color: white;
+  padding: 16px 32px; border-radius: 2px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 1.5px;
+  text-decoration: none; transition: all 0.2s; display: inline-block;
+}
+.btn-orange:hover { background: var(--orange-light); transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,0.6);
+  padding: 16px 32px; border-radius: 2px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none; border: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.2s; display: inline-block;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: white; }
+.hero-stats {
+  display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 32px;
+}
+.hs-item {
+  padding-right: 32px; margin-right: 32px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.hs-item:last-child { border-right: none; }
+.hs-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px; letter-spacing: 1px; color: white; line-height: 1;
+}
+.hs-num span { color: var(--orange); }
+.hs-label { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 3px; font-weight: 400; letter-spacing: 0.3px; }
+
+/* Hero right — Mitch card */
+.hero-right { display: flex; flex-direction: column; gap: 14px; }
+.mitch-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 6px; padding: 28px;
+  transition: border-color 0.3s;
+}
+.mitch-card:hover { border-color: rgba(249,115,22,0.3); }
+.mc-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+.mc-val { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; color: white; line-height: 1; }
+.mc-sub { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 5px; line-height: 1.4; }
+.mitch-card.review .mc-stars { color: #fbbf24; font-size: 13px; margin-bottom: 10px; }
+.mitch-card.review .mc-quote { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; font-style: italic; margin-bottom: 10px; }
+.mitch-card.review .mc-reviewer { font-size: 11px; color: rgba(255,255,255,0.25); }
+
+/* TRUST BAR */
+.trust-bar {
+  background: var(--orange);
+  padding: 14px 6%;
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap;
+}
+.tb-item { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: white; letter-spacing: 0.3px; }
+.tb-item::before { content: '✓'; font-size: 11px; }
+
+/* MITCH SECTION */
+.mitch {
+  padding: 100px 8%;
+  background: var(--off-white);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.mitch-content .eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px; color: var(--blue-bright);
+  margin-bottom: 16px; display: block;
+}
+.mitch-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 72px); letter-spacing: 1px;
+  color: var(--blue-deep); line-height: 0.95; margin-bottom: 24px;
+}
+.mitch-heading span { color: var(--orange); display: block; }
+.mitch-content p { font-size: 15px; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 14px; }
+.mitch-content p strong { color: var(--blue-deep); font-weight: 600; }
+.mitch-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.mitch-tag {
+  padding: 6px 14px;
+  background: var(--ice); border: 1px solid #c7d9ff;
+  border-radius: 2px; font-size: 11px; font-weight: 600;
+  color: var(--blue-bright); letter-spacing: 0.3px;
+}
+/* Stats grid */
+.mitch-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ms-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 6px; padding: 28px;
+  border-top: 3px solid var(--orange);
+}
+.ms-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px; letter-spacing: 1px; color: var(--blue-deep); line-height: 1;
+}
+.ms-label { font-size: 12px; color: var(--gray); margin-top: 4px; line-height: 1.4; }
+
+/* SERVICES */
+.services { padding: 100px 8%; background: var(--blue-deep); }
+.services-top {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  margin-bottom: 60px; align-items: end;
+}
+.st-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px; color: var(--orange); margin-bottom: 12px;
+}
+.st-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 72px); letter-spacing: 1px;
+  color: white; line-height: 0.95;
+}
+.st-heading span { color: var(--blue-light); }
+.st-right { font-size: 14px; color: rgba(255,255,255,0.35); line-height: 1.7; }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.service-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 36px 28px; transition: all 0.3s; position: relative;
+}
+.service-card:hover { background: rgba(30,110,245,0.08); border-color: rgba(30,110,245,0.3); }
+.sc-bar {
+  width: 32px; height: 3px; background: var(--orange);
+  margin-bottom: 20px; transition: width 0.3s;
+}
+.service-card:hover .sc-bar { width: 100%; }
+.sc-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; color: white; margin-bottom: 8px; }
+.sc-outcome { font-size: 10px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.sc-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.65; font-weight: 300; }
+
+/* REVIEWS */
+.reviews { padding: 100px 8%; background: var(--white); }
+.reviews-top {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 56px; flex-wrap: wrap; gap: 24px;
+}
+.rt-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px; color: var(--blue-bright); margin-bottom: 12px;
+}
+.rt-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 70px); letter-spacing: 1px;
+  color: var(--blue-deep); line-height: 0.95;
+}
+.rt-heading span { color: var(--orange); }
+.rt-score { text-align: right; }
+.rt-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px; letter-spacing: 2px; color: var(--blue-deep); line-height: 1;
+}
+.rt-stars { color: #f59e0b; font-size: 1.1rem; margin: 4px 0; }
+.rt-count { font-size: 12px; color: var(--gray); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.review-card {
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: 6px; padding: 32px;
+  border-left: 4px solid var(--orange);
+  transition: box-shadow 0.3s;
+}
+.review-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+.rc-stars { color: #f59e0b; font-size: 12px; margin-bottom: 14px; }
+.rc-text { font-size: 14px; color: var(--gray); line-height: 1.7; font-style: italic; margin-bottom: 18px; }
+.rc-name { font-size: 13px; font-weight: 700; color: var(--blue-deep); }
+.rc-detail { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+/* EMERGENCY BANNER */
+.emergency {
+  background: var(--orange);
+  padding: 60px 8%;
+  display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+}
+.em-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px; color: rgba(255,255,255,0.6); margin-bottom: 10px;
+}
+.em-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 4vw, 60px); letter-spacing: 1px;
+  color: white; line-height: 0.95; margin-bottom: 12px;
+}
+.em-sub { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.6; max-width: 500px; }
+.em-right { text-align: right; flex-shrink: 0; }
+.em-phone {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 4vw, 52px); letter-spacing: 2px;
+  color: white; text-decoration: none; display: block; margin-bottom: 6px;
+}
+.em-available { font-size: 12px; color: rgba(255,255,255,0.6); font-weight: 500; }
+
+/* CONTACT */
+.contact {
+  padding: 100px 8%; background: var(--off-white);
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start;
+}
+.contact-left .eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px; color: var(--blue-bright); margin-bottom: 16px; display: block;
+}
+.contact-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 4.5vw, 64px); letter-spacing: 1px;
+  color: var(--blue-deep); line-height: 0.95; margin-bottom: 20px;
+}
+.contact-heading span { color: var(--orange); display: block; }
+.contact-body { font-size: 15px; color: var(--gray); font-weight: 300; line-height: 1.75; margin-bottom: 36px; }
+.contact-details { display: flex; flex-direction: column; gap: 18px; }
+.cd-row { display: flex; gap: 14px; align-items: flex-start; }
+.cd-icon {
+  width: 36px; height: 36px; background: var(--blue-deep);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.cd-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gray); margin-bottom: 2px; }
+.cd-val { font-size: 15px; font-weight: 600; color: var(--blue-deep); }
+.contact-form {
+  background: var(--white); border-radius: 8px;
+  padding: 48px; border: 1px solid var(--border);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+}
+.cf-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 1px; color: var(--blue-deep); margin-bottom: 4px;
+}
+.cf-sub { font-size: 13px; color: var(--gray); margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--border); border-radius: 4px;
+  font-family: 'Manrope', sans-serif; font-size: 14px; color: var(--blue-deep);
+  background: var(--off-white); transition: border-color 0.2s; outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--blue-bright); background: white; }
+.form-group textarea { height: 110px; resize: none; }
+.form-submit {
+  width: 100%; background: var(--blue-deep); color: white;
+  border: none; padding: 14px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 2px;
+  cursor: pointer; transition: background 0.2s; margin-top: 4px; border-radius: 4px;
+}
+.form-submit:hover { background: var(--orange); }
+.form-note { font-size: 11px; color: var(--gray); text-align: center; margin-top: 10px; }
+
+/* FOOTER */
+footer {
+  background: var(--blue-deep); padding: 36px 8%;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; color: white; text-decoration: none; }
+.footer-logo span { color: var(--orange); }
+footer p { font-size: 12px; color: rgba(255,255,255,0.2); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: rgba(255,255,255,0.6); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+.hero-left>*{animation:fadeUp 0.65s ease forwards;opacity:0}
+.hero-tag{animation-delay:0.05s}.hero h1{animation-delay:0.2s}.hero-sub{animation-delay:0.35s}.hero-btns{animation-delay:0.45s}.hero-stats{animation-delay:0.6s}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 4%}.nav-links{display:none}
+  .hero-inner{grid-template-columns:1fr;padding:40px 0}.hero-right{display:none}
+  .mitch,.contact{grid-template-columns:1fr;gap:48px;padding:70px 4%}
+  .services,.reviews{padding:70px 4%}
+  .services-top{grid-template-columns:1fr;gap:20px}
+  .services-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .reviews-top{flex-direction:column;align-items:flex-start}
+  .emergency{grid-template-columns:1fr;padding:48px 4%}
+  .em-right{text-align:left}
+  .form-row{grid-template-columns:1fr}
+  footer{padding:28px 4%;flex-direction:column;align-items:flex-start}
+  .mitch-stats{grid-template-columns:1fr}
+  .hero{padding:70px 4% 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Bowness<span>.</span>Plumbing</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About Mitch</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Book Now</a></li>
+  </ul>
+  <div class="nav-emergency">
+    <div class="nav-emergency-dot"></div>
+    <span class="nav-emergency-text">Open 24 Hours</span>
+    <a href="tel:5874333102" class="nav-phone">(587) 433-3102</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-accent-bar"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Calgary NW · Open 24 Hours</div>
+      <h1>
+        <span class="sub-line">Calgary's</span>
+        <span class="accent">Midnight</span>
+        Plumber.
+      </h1>
+      <p class="hero-sub">
+        <strong>Mitch shows up when others won't.</strong> Emergency close to midnight? He was there in 30 minutes. That's not a promise — that's 118 verified reviews saying it themselves.
+      </p>
+      <div class="hero-btns">
+        <a href="tel:5874333102" class="btn-orange">Call Mitch Now →</a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs-item">
+          <div class="hs-num">4.8<span>★</span></div>
+          <div class="hs-label">Google Rating</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-num">118</div>
+          <div class="hs-label">Verified Reviews</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-num">24<span>/7</span></div>
+          <div class="hs-label">Emergency Service</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="mitch-card review">
+        <div class="mc-stars">★★★★★</div>
+        <div class="mc-quote">"We had an emergency close to midnight with our water heater and Mitch came within 30 minutes. Very polite and will answer any questions you might have."</div>
+        <div class="mc-reviewer">— Mel Salvador · Google Review</div>
+      </div>
+      <div class="mitch-card">
+        <div class="mc-label">Emergency Response</div>
+        <div class="mc-val">30 Min</div>
+        <div class="mc-sub">Midnight water heater emergency — Mitch was there</div>
+      </div>
+      <div class="mitch-card review">
+        <div class="mc-stars">★★★★★</div>
+        <div class="mc-quote">"What an amazing guy. You can always count on Mitch for a solution and good advice. I can't put into words how grateful I am for his expertise and reliability."</div>
+        <div class="mc-reviewer">— Taylor Lebert · Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="tb-item">Open 24 Hours</div>
+  <div class="tb-item">Emergency Midnight Call-Outs</div>
+  <div class="tb-item">Honest Pricing — No Surprises</div>
+  <div class="tb-item">Finished Under Budget</div>
+  <div class="tb-item">118 Five-Star Reviews</div>
+</div>
+
+<!-- MITCH SECTION -->
+<section class="mitch" id="about">
+  <div class="mitch-content">
+    <span class="eyebrow">Who Is Mitch</span>
+    <h2 class="mitch-heading">
+      The plumber<br>
+      <span>Calgary trusts.</span>
+    </h2>
+    <p>Mitch built Bowness Plumbing & Heating on a reputation that most companies only dream about. <strong>118 reviews averaging 4.8 stars.</strong> Customers describe him as honest, reliable, efficient, and someone who genuinely cares about getting the job done right — and under budget.</p>
+    <p>When Mel Salvador had a midnight water heater emergency, Mitch was there in 30 minutes. When Mya H. needed a toilet fixed, Mitch came immediately without charging a premium. <strong>That's not marketing — that's who he is.</strong></p>
+    <p>Serving the Bowness area and all of Calgary NW, Mitch handles everything from leak repairs to furnace work, always with the same straight-talking, hard-working approach that's earned him one of the best reputations in the city.</p>
+    <div class="mitch-tags">
+      <span class="mitch-tag">Leak Repair</span>
+      <span class="mitch-tag">Furnace Repair</span>
+      <span class="mitch-tag">Water Heater</span>
+      <span class="mitch-tag">Emergency Plumbing</span>
+      <span class="mitch-tag">Honest Pricing</span>
+      <span class="mitch-tag">Open 24/7</span>
+    </div>
+  </div>
+  <div class="mitch-stats">
+    <div class="ms-card">
+      <div class="ms-num">4.8★</div>
+      <div class="ms-label">Google rating across 118 verified reviews</div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-num">30min</div>
+      <div class="ms-label">Midnight emergency response time</div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-num">24/7</div>
+      <div class="ms-label">Available evenings, weekends & emergencies</div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-num">$0</div>
+      <div class="ms-label">Premium charged for immediate call-outs</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-top">
+    <div>
+      <div class="st-eyebrow">What Mitch Does</div>
+      <h2 class="st-heading">Every job.<br><span>Done right.</span></h2>
+    </div>
+    <p class="st-right">From emergency call-outs at midnight to planned installations and repairs — Mitch handles it all with the same honest, efficient approach that's earned 118 five-star reviews.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="sc-bar"></div>
+      <div class="sc-name">Emergency Plumbing</div>
+      <div class="sc-outcome">There when you need it most</div>
+      <p class="sc-desc">Burst pipes, flooding, sewage backups — Mitch responds fast. Midnight emergencies are part of the job. No premium charged for immediate call-outs.</p>
+    </div>
+    <div class="service-card">
+      <div class="sc-bar"></div>
+      <div class="sc-name">Leak Repair</div>
+      <div class="sc-outcome">Fixed properly, first time</div>
+      <p class="sc-desc">From small drips to major leaks, every repair is done thoroughly. Mitch works efficiently to keep your costs down without cutting corners.</p>
+    </div>
+    <div class="service-card">
+      <div class="sc-bar"></div>
+      <div class="sc-name">Furnace Repair</div>
+      <div class="sc-outcome">Stay warm this winter</div>
+      <p class="sc-desc">Furnace breakdowns in a Calgary winter can't wait. Mitch diagnoses and repairs all makes and models — including emergency weekend call-outs.</p>
+    </div>
+    <div class="service-card">
+      <div class="sc-bar"></div>
+      <div class="sc-name">Water Heater Service</div>
+      <div class="sc-outcome">Hot water restored fast</div>
+      <p class="sc-desc">Repair or replacement of water heaters. When Mel Salvador had a midnight emergency, Mitch arrived in 30 minutes. Same dedication for every customer.</p>
+    </div>
+    <div class="service-card">
+      <div class="sc-bar"></div>
+      <div class="sc-name">Toilet & Fixture Repair</div>
+      <div class="sc-outcome">No job too small</div>
+      <p class="sc-desc">Running toilets, broken fixtures, installation — Mitch handles it all. He came immediately for Mya H. without charging a premium for the quick response.</p>
+    </div>
+    <div class="service-card">
+      <div class="sc-bar"></div>
+      <div class="sc-name">General Plumbing & Heating</div>
+      <div class="sc-outcome">Complete home coverage</div>
+      <p class="sc-desc">Whatever your home needs — Mitch gives honest advice, efficient work, and always finishes on or under budget. That's the Bowness Plumbing guarantee.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-top">
+    <div>
+      <div class="rt-eyebrow">What Calgary Says About Mitch</div>
+      <h2 class="rt-heading">118 reviews.<br><span>One name.</span></h2>
+    </div>
+    <div class="rt-score">
+      <div class="rt-big">4.8</div>
+      <div class="rt-stars">★★★★★</div>
+      <div class="rt-count">118 Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Mitch repaired our toilet. He came right away without a premium for the immediate work. He worked efficiently to ensure the cost to us was as low as possible. Highly recommend."</p>
+      <div class="rc-name">Mya H.</div>
+      <div class="rc-detail">Calgary Homeowner · 7 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"We had an emergency close to midnight with our water heater and Mitch came within 30 minutes. I would recommend as he knows what he is doing. Very polite and will answer any questions."</p>
+      <div class="rc-name">Mel Salvador</div>
+      <div class="rc-detail">Calgary Homeowner · 8 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"What an amazing guy. I can't put into words how grateful I am for Mitch's expertise and reliability. You can always count on Mitch for a solution and good advice."</p>
+      <div class="rc-name">Taylor Lebert</div>
+      <div class="rc-detail">Calgary Homeowner · 3 months ago</div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency">
+  <div>
+    <div class="em-eyebrow">24 Hour Emergency Service</div>
+    <h2 class="em-heading">Plumbing emergency?<br>Mitch picks up.</h2>
+    <p class="em-sub">No voicemail, no callback queue. Call right now and Mitch answers — evenings, weekends, and yes, even midnight. That's been the Bowness Plumbing promise since day one.</p>
+  </div>
+  <div class="em-right">
+    <a href="tel:5874333102" class="em-phone">(587) 433-3102</a>
+    <div class="em-available">Available 24 hours · 7 days a week</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <span class="eyebrow">Book A Service</span>
+    <h2 class="contact-heading">
+      Ready to fix it<br>
+      <span>right now?</span>
+    </h2>
+    <p class="contact-body">Call Mitch directly or fill in the form. He responds the same day — and for emergencies, usually within the hour. Honest pricing, no surprises.</p>
+    <div class="contact-details">
+      <div class="cd-row">
+        <div class="cd-icon">📞</div>
+        <div>
+          <div class="cd-label">Phone</div>
+          <div class="cd-val">(587) 433-3102</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">📍</div>
+        <div>
+          <div class="cd-label">Location</div>
+          <div class="cd-val">6433 Bowness Rd NW #150, Calgary</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">🕐</div>
+        <div>
+          <div class="cd-label">Hours</div>
+          <div class="cd-val">Open 24 Hours · 7 Days a Week</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">⚡</div>
+        <div>
+          <div class="cd-label">Emergency Response</div>
+          <div class="cd-val">30 Minutes or Less</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="cf-heading">Request A Service</div>
+    <p class="cf-sub">Mitch responds same day. Emergencies within the hour.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John" id="fn">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith" id="ln">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(403) 555-0000" id="fp">
+    </div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select id="fs">
+        <option value="">Select a service...</option>
+        <option>Emergency Plumbing</option>
+        <option>Leak Repair</option>
+        <option>Furnace Repair</option>
+        <option>Water Heater Repair or Replacement</option>
+        <option>Toilet or Fixture Repair</option>
+        <option>General Plumbing Service</option>
+        <option>Other / Not Sure</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Describe Your Issue</label>
+      <textarea placeholder="Tell Mitch what's going on — as much detail as possible helps him prepare." id="fm"></textarea>
+    </div>
+    <button class="form-submit" onclick="sf()">SEND REQUEST →</button>
+    <p class="form-note">No spam. Mitch responds same day, every day.</p>
+  </div>
+  <script>
+  function sf(){
+    var n=(document.getElementById('fn').value+' '+document.getElementById('ln').value).trim()||'A visitor';
+    var p=document.getElementById('fp').value||'Not provided';
+    var s=document.getElementById('fs').value||'Not specified';
+    var m=document.getElementById('fm').value||'';
+    window.location.href='mailto:info@bownessplumbing.ca?subject=Service Request — Bowness Plumbing&body=Name: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0AService: '+encodeURIComponent(s)+'%0A%0AMessage:%0A'+encodeURIComponent(m);
+  }
+  </script>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Bowness<span>.</span>Plumbing</a>
+  <p>© 2026 Bowness Plumbing & Heating · Calgary, AB T3B 0E6 · Open 24 Hours</p>
+  <div class="footer-links">
+    <a href="tel:5874333102">(587) 433-3102</a>
+    <a href="https://facebook.com">Facebook</a>
+  </div>
+</footer>
+
+</body>
+</html>
